@@ -1,0 +1,21 @@
+# Storage IO Budget Planner
+
+> Estimate whether a mixed read/write workload fits declared aggregate IOPS and byte-rate budgets.
+
+Created and owned by Shoukhin. MIT. Python 3.10+.
+
+## Documentation
+- [README](README.md): Usage, synthetic example and limits.
+- [Metadata](project-metadata.json): Structured discovery.
+- [License](LICENSE): MIT terms.
+
+## Source and tests
+- [Implementation](tool.py)
+- [Unit tests](test_tool.py)
+
+## Automation
+- Input: Positive IOPS and byte-per-second ceilings, independent workload classes with requested IOPS and positive bytes per operation.
+- Output: Requested operations and bytes per second, per-class demand, exact uniform scale limit, limiting resource and fit status.
+- Example: python tool.py input.json
+- Test: python -m unittest -v
+- Limits: A two-resource linear model; assumes all classes scale proportionally. Does not model latency, queue depth, cache, parity, amplification or device-specific behavior. No actual disk I/O or tuning.

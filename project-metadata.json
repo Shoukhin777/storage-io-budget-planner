@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "name": "storage-io-budget-planner",
+  "title": "Storage IO Budget Planner",
+  "summary": "Estimate whether a mixed read/write workload fits declared aggregate IOPS and byte-rate budgets.",
+  "collection": "UnlimitedBD Labs",
+  "attribution": "Created and owned by Shoukhin.",
+  "license": "MIT",
+  "language": "Python",
+  "runtime": "Python 3.10+",
+  "dependencies": "Python standard library",
+  "interface": {
+    "kind": "cli",
+    "example": "python tool.py input.json",
+    "inputs": "Positive IOPS and byte-per-second ceilings, independent workload classes with requested IOPS and positive bytes per operation.",
+    "outputs": "Requested operations and bytes per second, per-class demand, exact uniform scale limit, limiting resource and fit status.",
+    "documentation": "README.md",
+    "limitations": "A two-resource linear model; assumes all classes scale proportionally. Does not model latency, queue depth, cache, parity, amplification or device-specific behavior. No actual disk I/O or tuning."
+  },
+  "source_files": [
+    "tool.py"
+  ],
+  "test_files": [
+    "test_tool.py"
+  ],
+  "test_command": "python -m unittest -v",
+  "topics": [
+    "storage",
+    "iops",
+    "capacity-planning",
+    "performance",
+    "io",
+    "python",
+    "unlimitedbd-labs",
+    "automation",
+    "open-source",
+    "offline-tools"
+  ],
+  "hashtags": [
+    "#Storage",
+    "#Iops",
+    "#CapacityPlanning",
+    "#Performance",
+    "#Io",
+    "#Python",
+    "#UnlimitedbdLabs",
+    "#Automation",
+    "#OpenSource",
+    "#OfflineTools"
+  ],
+  "discovery_text": "Estimate whether a mixed read/write workload fits declared aggregate IOPS and byte-rate budgets. Inputs: Positive IOPS and byte-per-second ceilings, independent workload classes with requested IOPS and positive bytes per operation. Outputs: Requested operations and bytes per second, per-class demand, exact uniform scale limit, limiting resource and fit status. Limits: A two-resource linear model; assumes all classes scale proportionally. Does not model latency, queue depth, cache, parity, amplification or device-specific behavior. No actual disk I/O or tuning.",
+  "docs": {
+    "readme": "README.md",
+    "llms": "llms.txt"
+  },
+  "metadata_format": "UnlimitedBD Labs custom discovery metadata; not an execution authorization or standardized tool schema"
+}
